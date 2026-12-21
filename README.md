@@ -1,5 +1,7 @@
 # Vartovyi — Вартовий
 
+<img src="docs/assets/vartovyi-logo.png" alt="Vartovyi logo showing a Cossack sentry" width="144">
+
 A self-hosted video recorder written in Go, with a server-rendered HTMX UI,
 client-independent JSON API, MediaMTX, FFmpeg, PostgreSQL and NATS JetStream.
 Deployment is packaged as a **Nomad Pack**, with host/CSI archive volumes.

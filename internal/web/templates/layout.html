@@ -2,11 +2,14 @@
 <!doctype html><html lang="{{if eq .Language "en"}}en{{else}}uk{{end}}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="csrf-token" content="{{.CSRF}}"><title>{{tr $.Language "Вартовий"}}</title>
+<link rel="icon" href="/static/favicon.ico" sizes="48x48">
+<link rel="icon" href="/static/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
 <link rel="stylesheet" href="/static/app.css">
 <script defer src="/static/vendor/htmx.min.js"></script><script defer src="/static/vendor/hls.min.js"></script>
 <script type="module" src="/static/app.js"></script>
 </head><body><header>
-<a class="brand" href="/">{{tr $.Language "◉ Вартовий"}}</a>
+<a class="brand" href="/"><img src="/static/icon-192.png" alt="" width="36" height="36">{{tr $.Language "Вартовий"}}</a>
 {{if .User}}<nav aria-label="{{tr $.Language "Головна навігація"}}">
 <a href="/" {{if eq .Nav "cameras"}}aria-current="page"{{end}}>{{tr $.Language "Камери"}}</a>
 <a href="/events" {{if eq .Nav "events"}}aria-current="page"{{end}}>{{tr $.Language "Події"}}</a>
