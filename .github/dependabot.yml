@@ -9,3 +9,9 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    groups:
+      # OpenTelemetry Go modules are released in lockstep and must stay on
+      # the same version, so update them in a single pull request.
+      opentelemetry:
+        patterns:
+          - "go.opentelemetry.io/*"
