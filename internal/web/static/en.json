@@ -158,7 +158,6 @@
   "Щонайменше 12 символів. Після зміни інші сеанси цього облікового запису буде завершено.": "At least 12 characters. Changing your password signs out other sessions for this account.",
   "← Додати камеру": "← Add camera",
   "← Камери": "← Cameras",
-  "◉ Вартовий": "◉ Vartovyi",
   "За цей час записів немає": "No recordings in this time range",
   "{count} сегментів": "{count} segments",
   "Експорт {id} ще обробляється": "Export {id} is still processing",

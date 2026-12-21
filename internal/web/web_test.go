@@ -211,3 +211,27 @@ func TestStoredStreamNoticeDoesNotRevealCredentials(t *testing.T) {
 		t.Fatal("saved-address feedback or secret redaction failed")
 	}
 }
+
+func TestLayoutLinksEmbeddedIcons(t *testing.T) {
+	w, e := New()
+	if e != nil {
+		t.Fatal(e)
+	}
+	page := httptest.NewRecorder()
+	w.Render(page, "login", map[string]any{"CSRF": "csrf"})
+	static := w.Static()
+	for _, icon := range []struct{ path, contentType string }{
+		{"favicon.ico", "image/"},
+		{"icon-192.png", "image/png"},
+		{"apple-touch-icon.png", "image/png"},
+	} {
+		if !strings.Contains(page.Body.String(), `href="/static/`+icon.path+`"`) {
+			t.Fatalf("layout does not link %s", icon.path)
+		}
+		r := httptest.NewRecorder()
+		static.ServeHTTP(r, httptest.NewRequest("GET", "/"+icon.path, nil))
+		if r.Code != 200 || r.Body.Len() == 0 || !strings.HasPrefix(r.Header().Get("Content-Type"), icon.contentType) {
+			t.Fatalf("%s: code=%d type=%q size=%d", icon.path, r.Code, r.Header().Get("Content-Type"), r.Body.Len())
+		}
+	}
+}
